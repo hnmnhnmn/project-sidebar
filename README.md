@@ -60,3 +60,7 @@ Kiểu nổi cần quyền truy cập mọi trang web, vì thanh bên được c
 | `hover.js` | Mép nổi trên trang web |
 | `unread.js`, `unread-main.js` | Lấy số chưa đọc từ trang chat |
 | `offscreen.html`, `offscreen.js` | Giữ ứng dụng chat chạy ngầm để đếm tin |
+
+## Giấy phép
+
+[MIT](LICENSE)
