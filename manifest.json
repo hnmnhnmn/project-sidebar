@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Sidebar Dự Án",
+  "version": "1.4.0",
+  "description": "Dải ứng dụng, tab dọc và kho link theo từng dự án trong thanh bên của Chrome.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuLrPrSlnGN24j6HCLYhnouCgElh99Fo/D/rAwZCVxMP4/QiBNMKV2Ns8UQVNuil6OiPV46T3fMhosXRXWnrU6l+K65b1m72X2r+Wn3Lp/fUYTTrSAFkQJc6n2nGDtZOSjlSwsgeWPU2+mIn5LZzuXjeJOHyrszrHjxlw7AsTceQOaaTxDNia51iWeXV2kxDZddvBX5VttY6K6LFwc8TCNnY26eW2elKhzrI3zlzZf+cTxfdIwsQ/DC2EdQ/r2lTVPoTn1KzQUpJFZuhRMPbC7R4V8Pi+iKliqKKZqFDZXZ348VnEK57ImKwNgyWejNpIKVsqQ8aep5dN0Dm5WYkBiwIDAQAB",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "tabGroups",
+    "storage",
+    "favicon",
+    "declarativeNetRequestWithHostAccess",
+    "scripting",
+    "offscreen"
+  ],
+  "optional_permissions": [
+    "bookmarks",
+    "history"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Mở Sidebar Dự Án"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "MacCtrl+S"
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ]
+    }
+  ]
+}

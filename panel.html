@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Sidebar Dự Án</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<nav id="rail" aria-label="Ứng dụng"></nav>
+<div id="view-work" class="view">
+<header>
+  <input id="search" type="search" placeholder="Tìm tab và link" aria-label="Tìm tab và link" autocomplete="off" spellcheck="false">
+</header>
+<main id="list"></main>
+</div>
+<div id="view-app" class="view" hidden><header id="app-head"></header><div id="app-stage"></div></div>
+<div id="view-add" class="view" hidden></div>
+<div id="view-history" class="view" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>
