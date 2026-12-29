@@ -25,11 +25,12 @@
     if (!chrome.runtime?.id) return stop(); // extension vừa được cập nhật
     clearTimeout(closeTimer); clearTimeout(dropTimer);
     if (loading) return;
+    // Luôn hỏi background: lần trước đang xem ứng dụng thì nó mở lại popup của ứng dụng đó thay cho khung này.
+    loading = true;
+    const token = await chrome.runtime.sendMessage({ type: 'hover-token' }).catch(() => null);
+    loading = false;
+    if (!token) return;
     if (!panel.firstChild) {
-      loading = true;
-      const token = await chrome.runtime.sendMessage({ type: 'hover-token' }).catch(() => null);
-      loading = false;
-      if (!token) return;
       const f = document.createElement('iframe');
       f.src = chrome.runtime.getURL(`panel.html?hover=${token}`);
       f.title = 'Sidebar Dự Án';

@@ -84,6 +84,7 @@ async function syncRules() {
 function show(view) {
   current = view;
   if (!hoverMode && !popMode) localStorage.setItem('view', view);
+  else chrome.storage.local.set({ hoverView: view }).catch(console.error); // khung nổi và popup dùng chung, để rê lại vẫn thấy màn hình cũ
   const app = apps().find((a) => a.id === view);
   const name = app ? 'app' : views[view] ? view : 'work';
   for (const [k, el] of Object.entries(views)) el.hidden = k !== name;
@@ -341,7 +342,12 @@ export async function initApps(context) {
   chrome.storage.local.onChanged.addListener((c) => { if (c.mode) { floating = c.mode.newValue === 'hover'; if (!hoverMode && c.mode.oldValue !== c.mode.newValue) show(current); } });
   await syncRules();
   await chrome.runtime.sendMessage({ type: 'sync' }).catch(console.error);
-  if (hoverMode) return show('work');
+  if (hoverMode) {
+    const restore = (v) => { if (v !== 'app' && views[v] && v !== current) show(v); };
+    chrome.storage.local.onChanged.addListener((c) => { if (c.hoverView) restore(c.hoverView.newValue); });
+    const { hoverView } = await chrome.storage.local.get('hoverView');
+    return show(hoverView !== 'app' && views[hoverView] ? hoverView : 'work');
+  }
   const { live = [] } = await chrome.storage.session.get('live');
   // Tắt bản chạy ngầm rồi chạy tiếp các ứng dụng chat đó ở đây (ẩn), để số chưa đọc không bị đứt.
   const only = await chrome.runtime.sendMessage({ type: 'panel-open' }).catch(console.error);

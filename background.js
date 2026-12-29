@@ -171,6 +171,10 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       // Khung trái đang mở ở cửa sổ này thì không cần sidebar nổi nữa.
       if (!msg.check && [...ports.values()].includes(w.id)) return reply(null);
       if (msg.check) return reply(true);
+      // Màn hình xem gần nhất là một ứng dụng: mở lại đúng ứng dụng đó.
+      const { hoverView } = await chrome.storage.local.get('hoverView');
+      const last = (await store.load()).apps.find((a) => a.id === hoverView);
+      if (last && !last.inTab && /^https?:/.test(last.url)) { openPop(last.id, sender.tab); return reply(null); }
       const token = crypto.randomUUID();
       await serial(async () => {
         const { tokens = [] } = await chrome.storage.session.get('tokens');
