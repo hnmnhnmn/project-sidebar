@@ -1,66 +1,70 @@
-# Sidebar Dự Án
+# Project Sidebar
 
-Tiện ích Chrome thêm một thanh bên để quản lý tab, link của từng dự án và các ứng dụng chat, theo kiểu thanh bên của Cốc Cốc. Viết bằng JavaScript thuần, không cần build.
+English | [Tiếng Việt](README.vi.md)
 
-![Thanh bên nổi trên trang web](docs/sidebar.png)
+A Chrome extension that adds a sidebar for managing tabs, per-project links and chat apps, inspired by the sidebar in the Cốc Cốc browser. Plain JavaScript, no build step.
 
-## Tính năng
+The extension's interface is in Vietnamese, and it appears in Chrome as **Sidebar Dự Án** ("Project Sidebar").
 
-- **Kho link theo dự án:** mỗi dự án có tên, màu và các nhóm link riêng. Kéo tab vào để lưu, mở cả dự án thành một nhóm tab, nhập từ dấu trang.
-- **Tab dọc:** xem, tìm, sắp xếp, ghim, đóng tab và đóng các tab trùng.
-- **Ứng dụng trong thanh bên:** Messenger, Zalo, Telegram, Discord, Slack, ChatGPT, Gemini, YouTube… hoặc link bất kỳ bạn thêm.
-- **Số tin chưa đọc** hiện trên icon của Messenger, Zalo, Telegram, Discord và Slack.
-- **Sao lưu** dự án và link ra tệp, rồi nhập lại khi cần.
+![The sidebar floating over a web page](docs/sidebar.png)
 
-## Cài đặt
+## Features
 
-Cần Chrome 120 trở lên.
+- **Links by project:** each project has its own name, color and link groups. Drag tabs in to save them, open a whole project as a tab group, or import from bookmarks.
+- **Vertical tabs:** view, search, reorder, pin and close tabs, and close duplicates.
+- **Apps in the sidebar:** Messenger, Zalo, Telegram, Discord, Slack, ChatGPT, Gemini, YouTube and more, or any link you add.
+- **Unread counts** on the Messenger, Zalo, Telegram, Discord and Slack icons.
+- **Backup:** export projects and links to a file and import them again later.
 
-1. Bấm **Code → Download ZIP** rồi giải nén, hoặc `git clone` repo này. Đặt thư mục ở chỗ cố định vì Chrome chạy trực tiếp từ đó.
-2. Mở `chrome://extensions` và bật **Developer mode** (Chế độ dành cho nhà phát triển).
-3. Bấm **Load unpacked** (Tải tiện ích đã giải nén) và chọn thư mục vừa tải.
-4. Bấm icon tiện ích, hoặc nhấn `Ctrl+S` trên Mac, `Alt+S` trên Windows và Linux.
+## Installation
 
-Để thanh bên nằm bên trái, vào cài đặt Chrome, phần **Giao diện**, và chọn vị trí bảng điều khiển bên là **trái**.
+Requires Chrome 120 or later.
 
-## Hai kiểu hiển thị
+1. Click **Code → Download ZIP** and unzip it, or `git clone` this repo. Keep the folder in a permanent place, because Chrome runs the extension directly from it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder.
+4. Click the extension icon, or press `Ctrl+S` on Mac or `Alt+S` on Windows and Linux.
 
-Đổi kiểu trong menu bánh răng ở góc dưới.
+To put the sidebar on the left, open Chrome settings, go to **Appearance**, and set the side panel position to **left**.
 
-| Kiểu | Cách hoạt động |
+## Two display modes
+
+Switch modes from the gear menu in the bottom corner.
+
+| Mode | How it works |
 | --- | --- |
-| **Cố định** | Thanh bên chiếm một phần cửa sổ và luôn hiện. |
-| **Nổi khi rê chuột** | Rê chuột vào mép trái trang web để mở thanh bên. Rê vào icon ứng dụng để mở popup. Nút ghim trên popup chuyển ứng dụng vào thanh bên cố định. |
+| **Fixed** (kiểu cố định) | The sidebar takes up part of the window and stays visible. |
+| **Hover** (kiểu nổi khi rê chuột) | Move the mouse to the left edge of a web page to open the sidebar. Hover over an app icon to open it in a popup. The popup's pin button moves the app into the fixed sidebar. |
 
-Kiểu nổi cần quyền truy cập mọi trang web, vì thanh bên được chèn vào trang đang xem. Chrome sẽ hỏi khi bạn bật.
+Hover mode needs access to all websites, because the sidebar is inserted into the page you are viewing. Chrome asks for this when you turn it on.
 
-## Quyền riêng tư
+## Privacy
 
-- Dự án, link và cài đặt chỉ lưu trong Chrome trên máy bạn. Tiện ích không có máy chủ và không thu thập dữ liệu.
-- Với ứng dụng chat, tiện ích chỉ lấy con số chưa đọc mà trang tự công bố (tiêu đề, favicon hoặc Badging API), không lấy nội dung tin nhắn.
-- Icon của các ứng dụng có sẵn được tải từ dịch vụ favicon của Google.
-- Quyền dấu trang, lịch sử và truy cập trang web là tùy chọn, chỉ được hỏi khi bạn dùng tính năng cần đến.
+- Projects, links and settings are stored only in Chrome on your computer. The extension has no server and collects no data.
+- For chat apps, the extension takes only the unread count that the page itself exposes (through its title, favicon or the Badging API), not message content.
+- Icons for the built-in apps are loaded from Google's favicon service.
+- Bookmark, history and website access are optional permissions, requested only when you use a feature that needs them.
 
-## Nên biết trước khi dùng
+## Before you use it
 
-- Nhiều trang cấm hiển thị trong khung. Để mở được chúng, tiện ích gỡ header `X-Frame-Options` và `Content-Security-Policy`, chỉ cho khung do tiện ích mở và chỉ với trang bạn đã cho phép. Trong các khung đó, trang mất lớp bảo vệ mà hai header này mang lại.
-- Facebook từ chối yêu cầu đến từ khung, nên với Messenger tiện ích đổi thêm header `Sec-Fetch-Dest` và `Sec-Fetch-Site` để giống trang mở bình thường.
-- Một số trang như WhatsApp, Claude và Google Drive không chạy được trong khung, nên icon của chúng mở tab.
-- Các trang có thể thay đổi bất cứ lúc nào và làm hỏng phần hiển thị hoặc số chưa đọc.
-- Đây là dự án cá nhân, không liên kết với Cốc Cốc, Meta, Zalo, Telegram hay các dịch vụ khác được nhắc tới.
+- Many sites refuse to be displayed in a frame. To open them, the extension removes the `X-Frame-Options` and `Content-Security-Policy` headers, only for frames the extension opens and only for sites you have allowed. Inside those frames, the sites lose the protection these headers provide.
+- Facebook rejects requests that come from a frame, so for Messenger the extension also changes the `Sec-Fetch-Dest` and `Sec-Fetch-Site` headers to look like a normal page load.
+- Some sites, such as WhatsApp, Claude and Google Drive, do not work in a frame, so their icons open a tab instead.
+- Sites can change at any time, which may break how they display or their unread counts.
+- This is a personal project, not affiliated with Cốc Cốc, Meta, Zalo, Telegram or any other service mentioned here.
 
-## Cấu trúc mã
+## Code structure
 
-| Tệp | Vai trò |
+| File | Purpose |
 | --- | --- |
-| `panel.html`, `panel.js`, `panel.css` | Giao diện chính: dự án và tab |
-| `apps.js` | Dải icon, khung ứng dụng, lịch sử |
-| `store.js`, `ui.js` | Lưu dữ liệu; các thành phần giao diện dùng chung |
-| `background.js` | Popup, số chưa đọc, chèn script |
-| `hover.js` | Mép nổi trên trang web |
-| `unread.js`, `unread-main.js` | Lấy số chưa đọc từ trang chat |
-| `offscreen.html`, `offscreen.js` | Giữ ứng dụng chat chạy ngầm để đếm tin |
+| `panel.html`, `panel.js`, `panel.css` | Main interface: projects and tabs |
+| `apps.js` | Icon rail, app frames, history |
+| `store.js`, `ui.js` | Data storage; shared interface components |
+| `background.js` | Popup, unread counts, script injection |
+| `hover.js` | Hover edge on web pages |
+| `unread.js`, `unread-main.js` | Get unread counts from chat pages |
+| `offscreen.html`, `offscreen.js` | Keep chat apps running in the background to count messages |
 
-## Giấy phép
+## License
 
 [MIT](LICENSE)
